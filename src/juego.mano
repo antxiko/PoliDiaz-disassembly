@@ -1,0 +1,951 @@
+# Poli Diaz: lo escrito a mano
+L 0x0103 entrada La entrada del juego: primero, la clave
+L 0x0106 a_jugar Con la clave acertada
+L 0x7771 empieza Las variables a cero, la musica y la primera pantalla
+L 0x77A3 otra_vez El cuadrilatero, el publico y los menus
+L 0x77AF colores_del_cuadro Los de la ventana, de las tres zonas de la pantalla
+L 0x77D8 suelto_vuelve Devolveria la pila y los registros; nadie lo llama
+L 0x77E1 empieza_el_combate Los marcadores, los puntos y la campana
+L 0x77EC vuelta Una imagen: los dos boxeadores, el arbitro, la pantalla y el reloj
+L 0x7837 orientaciones Cada uno, mirando al otro
+L 0x7847 pinta_todo El arbitro, el combate, la cuenta y el tiempo
+L 0x7869 mueve_boxeador IX, el que se mueve; IY, el otro
+L 0x7877 boxeador Lo de cada imagen: andar, pegar, cubrirse o estar en el suelo
+L 0x788A sin_encajar Deja la postura de encajar el golpe
+L 0x788E puede_moverse No, si acaba de encajar
+L 0x78AC mira_el_disparo Pega solo al pulsar, no al dejarlo pulsado
+L 0x78B1 anda Las cuatro direcciones, sin salirse de la lona
+L 0x7903 anda_en_y Lo mismo, de lado
+L 0x791A postura_de_andar Un pie y otro
+L 0x792A alterna_los_pies De dos en dos
+L 0x7934 mira_al_otro De donde queda el otro, hacia donde mira
+L 0x7976 golpe El disparo: con una direccion, un golpe; solo, la guardia
+L 0x79BF suelto_ret Un RET suelto
+L 0x79C0 elige_el_golpe La tabla de los golpes o la de la guardia, segun la direccion y la distancia
+L 0x7A0A lanza_el_golpe Cuanto tarda, segun lo rapido que sea
+L 0x7A1D alterna_la_mano La izquierda y la derecha, una vez cada una
+L 0x7A30 en_el_suelo Cae, espera la cuenta y se levanta
+L 0x7A56 una_caida_mas Una mas para el que ha caido
+L 0x7A70 cuenta_en_marcha Con tres caidas, KO tecnico
+L 0x7AA2 se_levanta El publico se calma y la energia se pinta
+L 0x7ADE levantandose Hasta que esta en pie
+L 0x7B09 golpe_en_marcha Espera, pega y vuelve
+L 0x7B3C baila Un pie y otro mientras espera
+L 0x7B46 encaja La postura del que recibe, si le llega
+L 0x7B6D llega_el_golpe Al acabar el movimiento: si alcanza, dania
+L 0x7BA9 a_que_distancia A, de 0 a 3; con 3 no se llega
+L 0x7BDA mide_el_lado Si no estan alineados, no se llega
+L 0x7C12 dania_al_otro Le quita la energia, si no se cubre ahi
+L 0x7C57 pinta_las_energias Las dos barras
+L 0x7C65 al_suelo Se ha quedado sin energia
+L 0x7C7B publico_en Los veinte, en la postura A
+L 0x7C8A suelto_publico Cambiaria a uno del publico al azar; nadie lo llama
+L 0x7CB3 pinta_el_fondo La grada y los veinte del publico
+L 0x7D46 fondo_pintado Y las cajas, a guardar otra vez
+L 0x7D4B prepara_el_combate Puntos, fichas, cartel y tiempo
+L 0x7D93 fichas_del_combate Los tres a su esquina; el rival, el que toca
+L 0x7DBA ficha_del_rival DE, la del numero 0xA40A
+L 0x7E06 reparte_el_publico Con cual de los cuatro repartos animan
+L 0x7E20 cerebro_sparring Anda hacia ti; pega una de cada cinco veces que llega
+L 0x7E57 le_da_al_disparo Con una direccion al azar
+L 0x7E60 cerebro_hernando Pega en cuanto llega, y descansa diez imagenes
+L 0x7EA9 cerebro_de_lorenzi Pega en cuanto llega, y descansa tres
+L 0x7EF2 cerebro_jacobsen El mismo que el de De Lorenzi
+L 0x7F3B cerebro_whitaker El mismo; su ventaja es otra
+L 0x7F84 cerebro_cassi Mira tus mandos: si pulsas el disparo, se cubre
+L 0x7FE2 espia_los_mandos Lee las teclas del jugador 1
+L 0x8001 va_hacia_el_otro Primero, el eje en que mas le falta
+L 0x8014 en_el_otro_eje Compara el otro eje
+L 0x802A se_aparta Lo contrario: se aleja
+L 0x803C se_aparta_en_x En el otro eje
+L 0x8252 musica_del_menu Las tres voces de la musica
+L 0x825B musica_en Las tres voces, en HL, DE y BC
+L 0x8287 efecto_libre En el primer canal callado
+L 0x8298 pon_la_voz La partitura HL, en el canal A
+L 0x8299 prepara_canal Pone el guion HL en el canal A: envolventes vacias, pila, en marcha
+L 0x82BB prepara_el_canal Sin envolventes y con su pila vacia
+L 0x82EA canal_callado Z si el canal A esta libre
+L 0x82F8 mira_canal_b El canal B
+L 0x82FF mira_canal_a El canal A
+L 0x8306 suelto_nop Un hueco
+L 0x8307 silencio Las tres voces, a nada
+L 0x8313 si_hay_musica NOP o RET: quien lo cambia calla la musica
+L 0x8314 toca Un paso de los tres canales
+L 0x8337 manda_al_chip Volumen y tono de los que suenan
+L 0x839D manda_el_mezclador Y el ruido, si ha cambiado
+L 0x83B7 toca_un_canal La nota, la envolvente y el tono
+L 0x83E0 envolvente_del_tono Vibrato, segun su lista
+L 0x8422 nota_siguiente Ordenes hasta la proxima nota
+L 0x8432 envolvente_del_volumen Segun su lista
+L 0x847C lee_una_orden Nota si es menor que 0x60; si no, a su rutina
+L 0x8497 orden_silencio Calla lo que diga
+L 0x84A4 una_nota Su duracion y su frecuencia
+L 0x84CD empieza_la_nota Las envolventes, desde el principio
+L 0x8509 orden_ruido El periodo del ruido
+L 0x8511 sigue_1 A la orden siguiente
+L 0x8514 orden_envolvente El volumen: cada cuanto y su lista
+L 0x8526 orden_vibrato El tono: cada cuanto y su lista
+L 0x8538 orden_salta A otro sitio de la partitura
+L 0x8544 orden_repite_hasta Repite, menos la ultima vez
+L 0x8559 sigue_leyendo Un byte mas alla
+L 0x855A guarda_la_partitura Por donde iba
+L 0x8562 apila DE, en la pila del canal
+L 0x8573 desapila DE, de la pila del canal
+L 0x8584 orden_repite Cuantas veces
+L 0x858F sigue_2 A la orden siguiente
+L 0x8591 orden_fin_de_repite Vuelve al principio, si quedan
+L 0x85A6 apila_la_cuenta B, en la pila del canal
+L 0x85B0 desapila_la_cuenta B, de la pila del canal
+L 0x85B8 guarda_la_pila Por donde va la pila
+L 0x85BF orden_con_ruido El canal suena con ruido
+L 0x85D9 orden_volumen El volumen de salida
+L 0x85E2 orden_sin_ruido El canal, sin ruido
+L 0x85FD orden_fin El canal se calla
+L 0x8628 pon_ret_en_0038 La interrupcion no hace nada
+L 0x862E pinta_el_combate Los tres, de atras adelante
+L 0x864A apunta_a_uno Su sitio en la ventana, su figura y a que altura van los pies
+L 0x86B3 pinta_el_de_mas_atras El que tenga los pies mas arriba
+L 0x86FB todos_pintados Y las cuerdas de delante
+L 0x8702 pinta_figura HL, la figura; D y E, los pies
+L 0x870E pinta_una_pieza Su sitio y su dibujo
+L 0x872E pinta_figura_al_reves La misma, mirando al otro lado
+L 0x8744 pinta_pieza_al_reves El dibujo, dado la vuelta
+L 0x876E cuenta_del_arbitro De uno a diez; a los diez, KO
+L 0x8797 pinta_la_cuenta Con las cifras grandes
+L 0x879D el_tiempo Cada siete imagenes, un segundo
+L 0x87B9 pinta_el_tiempo Minutos y segundos
+L 0x87DF acaba_el_asalto Apunta los puntos, y a las esquinas
+L 0x8809 ventana_al_principio La ventana, al principio del nivel
+L 0x884E asalto_siguiente El numero, en el marcador
+L 0x885E energia_y_dinero Sin mas herramientas, energia llena y dinero a cero
+L 0x8867 dos_cifras_grandes Un byte en BCD
+L 0x8884 dos_cifras Lo mismo, con las letras pequenias
+L 0x88A2 campana Quince golpes, con el cartel parpadeando
+L 0x88C1 espera_y_suena Unas vueltas de reloj
+L 0x88FF a_los_puntos Se han acabado los asaltos: deciden los jueces
+L 0x8965 al_centro El arbitro levanta el brazo del que gana
+L 0x897C gana_el_otro Lo mismo, con el otro
+L 0x8994 combate_nulo No levanta ninguno
+L 0x89A9 gana_por_ko El mensaje, segun quien
+L 0x8A2B al_centro_ko El arbitro y el que gana
+L 0x8A42 gana_el_otro_ko Lo mismo, con el otro
+L 0x8A5A gana_por_ko_tecnico Tres caidas en el mismo asalto
+L 0x8ADC al_centro_ko_tecnico El arbitro y el que gana
+L 0x8AF3 gana_el_otro_ko_tecnico Lo mismo, con el otro
+L 0x8B0B espera_una_tecla Que se suelten todas y se pulse una
+L 0x8B11 aplaude Los del publico que van con el que gana
+L 0x8B32 se_chocan Acarreo si quedarian demasiado cerca
+L 0x8B4E descansa_un_asalto Recuperan 30 de energia, hasta 64
+L 0x8B75 mueve_al_arbitro A un lado de los dos, o a contar
+L 0x8BF0 pie_del_arbitro Un pie y otro
+L 0x8C00 donde_va_el_arbitro En medio de los dos, y aparte
+L 0x8C93 arbitro_cuenta Mueve el brazo a cada numero
+L 0x8CAC arbitro_se_acerca Hasta el caido
+L 0x8D16 pinta_la_pantalla Las caras, los marcadores y los letreros
+L 0x8D52 pinta_los_letreros Los de energia, caidas y tiempo
+L 0x8DA9 pinta_la_cara La del rival A, a la derecha
+L 0x8DB7 una_cara La numero A
+L 0x8DC5 letra_de_guardia A si ataca y D si se defiende
+L 0x8DE6 pausa_larga A vueltas de copiar la memoria sobre si misma
+L 0x8DF5 escribe El texto DE: letras y ordenes, hasta 0xFF
+L 0x8E06 escribe_letras_de La orden 0xFD: donde estan las letras
+L 0x8E18 escribe_en La orden 0xFC: linea y columna
+L 0x8E2B escribe_letra Una letra
+L 0x8E34 cartel_del_combate Que titulo se disputa, y la ficha de los dos
+L 0x8E61 ficha_de_boxeador La cara y el historial del numero A
+L 0x8ECD sin_ficha Con el sparring no hay
+L 0x8ECF ficha_del_arbitro Uno de cuatro al azar; en Espania, siempre el mismo
+L 0x8EEE pantalla_de_menus La musica, el tablero y el menu
+L 0x8F0A menu_otra_vez Quien es el rival, y el cartel
+L 0x8F55 al_cuadrilatero Quita el tablero y empieza
+L 0x8F79 escribe_el_menu Las seis opciones
+L 0x8F7F escribe_las_teclas PAUSA, FUEGO, ARRIBA...
+L 0x8F85 espera_un_poco Una cuenta de 65.536
+L 0x8F8E menu_cambia_rival Calla la musica y cambia
+L 0x8F91 uno_o_dos UN JUGADOR o DOS JUGADORES
+L 0x8FF9 un_jugador Su letrero
+L 0x8FFE dos_jugadores El rival lleva teclas
+L 0x9006 truco_yhl Z con Y, H y L pulsadas a la vez
+L 0x9021 truco_dagon Z con D, A, G, O y N pulsadas a la vez
+L 0x9042 raya_del_tablero Una linea de 24 dibujos
+L 0x905F suelto_apunta_asalto Escribiria una linea de puntos; nadie lo llama
+L 0x9088 puntua_el_asalto Diez al mejor y nueve al otro
+L 0x90A4 a_igual_caidas Deciden los golpes que han llegado
+L 0x90C0 asalto_nulo Diez a cada uno
+L 0x90C8 siguiente_asalto Y si era el ultimo, a los puntos
+L 0x90DE dibuja_todo Un cuadro entero: mover, desplazar, pintar y volcar
+L 0x90E1 pinta_cuadro La ventana, los personajes y la pantalla
+L 0x90ED despues_del_combate El rival siguiente, o a empezar
+L 0x910D nombre_del_rival En el marcador
+L 0x9132 vuelve_al_sparring Has perdido
+L 0x9138 campeon_del_mundo El mensaje del final
+L 0x9154 baja_el_tablero Con sus rebotes: es el que cuelga del techo
+L 0x9160 mueve_el_tablero La lista HL, de B pasos
+L 0x918B sube_el_tablero Hasta quitarlo
+L 0x9199 tabla_de_puntos Asalto a asalto
+L 0x91D2 suma_los_puntos 1 si gana el primero, 2 el otro, 0 empate
+L 0x91F2 la_chica_del_cartel Cruza el cuadrilatero con el numero del asalto
+L 0x9286 traduce_color Los del Spectrum, a los del MSX
+L 0x92BD suelto_interrupcion Una interrupcion que tocaria la musica; nadie la pone
+L 0x92D6 escribe_psg A, el registro; C, lo que lleva
+L 0x92DE suelto_ret_2 Un RET suelto
+L 0x931E cifra_grande La cifra A, de 16 por 16
+L 0x932A vuelca_16x16 Un dibujo de 16 por 16, a la pantalla
+L 0x93C2 pinta_imagen DE, la imagen; B y C, linea y columna
+L 0x9408 una_linea_de_caracteres Los puntos de la imagen, de columna en columna
+L 0x944A pinta_colores Los de un rectangulo de caracteres
+L 0x9497 pinta_pieza Con su mascara, y corrida los puntos que toque
+L 0x9531 corre_los_puntos Siete pasos: se entra por el que haga falta
+L 0x9585 punto_final_de_linea Lo que asoma por la derecha
+L 0x95A0 pinta_pieza_reves La misma, dada la vuelta
+L 0x96BD borra_lo_pintado Devuelve el fondo que habia debajo
+L 0x96CA borra_un_recuadro De la lista, uno
+L 0x9709 guarda_el_fondo Lo que hay donde se va a pintar; con un RET, no guarda
+L 0x975E copia_seguida Treinta y dos LDI: se entra segun el ancho
+L 0x9791 vacia_las_energias Las dos barras, sin nada
+L 0x97AA vacia_una_barra Ocho caracteres
+L 0x97B7 pinta_energia_2 La del segundo
+L 0x97DE suelto_pico_2 El trozo que no llega a un caracter; nadie lo llama
+L 0x9813 pinta_energia_1 La del primero, de derecha a izquierda
+L 0x9845 suelto_pico_1 Lo mismo, de la otra barra; nadie lo llama
+L 0x9877 ventana_a_la_pantalla De la memoria a la VRAM, 32 por 17 caracteres
+L 0x98B5 ventana_segundo_tercio Los ocho siguientes
+L 0x98E9 vuelca_una_fila Una linea de 32 caracteres
+L 0x991E teclas_al_segundo Donde se guardan las que se eligen
+L 0x9923 teclas_al_primero Donde se guardan las que se eligen
+L 0x9926 desmarca_las_teclas Ninguna repetida
+L 0x9934 lee_una_tecla La que se pulse, si no estaba ya
+L 0x993D busca_en_el_teclado Fila a fila
+L 0x995B apunta_la_tecla Su fila, su bit y su letra
+L 0x99C0 redefine Las seis teclas, una a una
+L 0x99F2 suelto_direccion La de un caracter en la tabla de nombres; nadie lo llama
+L 0x9A01 una_letra La letra A, con su color
+L 0x9A10 pinta_caracter Ocho lineas y su color
+L 0x9A3F un_dibujo_de_8 El caracter HL
+L 0x9A47 hay_tecla NZ si se pulsa cualquiera
+L 0x9A58 espera_que_pulsen Una tecla
+L 0x9A5E espera_que_suelten Todas
+L 0x9A64 pantalla_en_grafico La prepara
+L 0x9A67 suelto_limpia_cuadro Borraria 0x5800, como en un Spectrum; nadie lo llama
+L 0x9AAA hueco_1 Un RET
+L 0x9AAB suelto_copia_colores Copiaria los atributos de un Spectrum; nadie lo llama
+L 0x9AB7 colores_otra_vez Los de la ventana
+L 0x9ABA menu Las teclas del 1 al 5, y la musica mientras
+L 0x9AF3 elige_la_duracion Los segundos del asalto, y cuantos
+L 0x9B02 menu_de_minutos Del 1 al 4
+L 0x9B21 elige_los_asaltos Del 1 al 3
+L 0x9B49 duracion_elegida Y vuelve al menu
+L 0x9B67 de_que_jugador El primero o el segundo
+L 0x9B88 jugador_elegido Su letrero
+L 0x9BA5 elige_los_controles Teclado, redefinir o joystick
+L 0x9BEA menu_de_controles Del 1 al 3
+L 0x9BFF controles_redefinir Pide las seis
+L 0x9C05 controles_teclado Sus teclas
+L 0x9C41 controles_joystick Solo para uno de los dos
+L 0x9C78 cambia_los_nombres Cinco letras cada uno
+L 0x9CEA lee_teclas E: PAUSA, FUEGO, ARRIBA, ABAJO, IZQUIERDA, DERECHA
+L 0x9D0B lee_joystick Lo mismo, del primer mando
+L 0x9D3C azar Con el registro R y lo que haya en la memoria
+L 0x9D48 tablero_entero Cuando ya esta abajo del todo
+L 0x9DBB raya_de_abajo El borde del tablero
+L 0x9DD8 pinta_el_tablero A la altura que lleve
+L 0x9E10 deja_ver_una_linea Lo que habia detras del tablero
+L 0x9E3B por_32 HL = A x 32
+L 0x9E51 pinta_poste Una pieza sin correr, en la ventana
+L 0x9E75 pinta_poste_reves La misma, dada la vuelta
+L 0x9EA5 pinta_grada Una imagen, en la ventana
+L 0x9ECD pinta_grada_reves La misma, dada la vuelta
+L 0x9EFD pinta_las_cuerdas Las de delante, a los dos lados
+L 0x9F30 hueco_2 Un RET
+L 0x9F31 colores_del_marcador Los 22 caracteres de las energias
+L 0x9F45 icono_del_que_cuenta Encendido uno y apagado el otro
+L 0x9F67 luz_del_golpe En la foto del que recibe, donde apunta el golpe
+L 0x9F8D escribe_en_vram La direccion HL, para escribir
+L 0x9F9C lee_de_vram La direccion HL, para leer
+L 0x9FA9 prepara_la_vram SCREEN 2, todo a cero
+L 0x9FBA registros_del_vdp Los ocho
+L 0x9FD5 borra_los_puntos 0x0000, 0x1800 bytes y algo mas
+L 0x9FDF colores_a B, en los 6.144
+L 0x9FEA llena_la_vram DE veces B
+L 0x9FF2 nombres_por_columnas 0, 8, 16... los caracteres van de arriba abajo
+L 0xA00B enciende_la_pantalla El registro 1
+L 0xA016 cursor_en La direccion de la linea B y la columna C
+L 0xA03F escribe_la_clave Los tres letreros
+L 0xA068 escribe_ahi La orden de poner el cursor
+L 0xA07B letra_de_la_clave Una letra
+L 0xA088 a_caracteres De puntos a caracteres
+L 0xA0A4 pide_la_clave Hasta que se acierta
+L 0xA0B3 otro_intento Vuelve a empezar, con la misma pregunta
+L 0xA0C0 mira_los_cursores Los cuatro, y RETURN
+L 0xA110 pregunta_de_la_clave Fila y columna al azar, y los cuatro simbolos que tocan
+L 0xA1A7 un_simbolo El resto de dividir por diez
+L 0xA1B1 cursor_derecha Un simbolo mas
+L 0xA1C6 cursor_izquierda Un simbolo menos
+L 0xA1DB cursor_arriba Cinco menos
+L 0xA1F1 cursor_abajo Cinco mas
+L 0xA204 cursor_nuevo Lo pinta y espera
+L 0xA20A marca_un_simbolo Lo pone en la respuesta
+L 0xA24A mira_la_respuesta Z si son los cuatro
+L 0xA271 pinta_el_cursor En el simbolo
+L 0xA277 un_dibujo_de_16 HL, en B y C
+L 0xA287 borra_el_cursor El hueco
+L 0xA290 sitio_del_simbolo Del cursor
+L 0xA2AB pinta_los_simbolos Los diez, y los letreros
+L 0xA39A resto C, lo que sobra de dividir
+L 0xA3AF vuelca_un_simbolo Un dibujo de 16 por 16
+D 0x0100 0x0103 jp_viejo Un salto a 0xC000 que no se usa: el juego entra en 0x0103
+D 0x0109 0x0300 suelto_restos Restos de otra cosa: no lo mira nadie
+D 0x0300 0x0316 variables_bajas La pila, el cursor, el tiempo
+D 0x0316 0x0317 clave_acertada 0x7E si se ha pasado la clave; sin eso, el combate no acaba
+D 0x0317 0x0457 cifras_grandes Del 0 al 9: 16 por 16 puntos
+D 0x0457 0x0474 letrero_player PLAYER: 24 por 8 puntos, de un solo color
+D 0x0474 0x0481 cifra_1 El 1 de PLAYER: 8 por 8 puntos, de un solo color
+D 0x0481 0x048E cifra_2 El 2: 8 por 8 puntos, de un solo color
+D 0x048E 0x04C3 letrero_power POWER: 48 por 8 puntos, de un solo color
+D 0x04C3 0x07DF esquina La esquina del cuadrilatero, debajo de la ventana: 176 por 32 puntos, y sus colores, uno por caracter
+D 0x07DF 0x07FC letrero_time TIME: 24 por 8 puntos, de un solo color
+D 0x07FC 0x0819 letrero_ko KO: 24 por 8 puntos, de un solo color
+D 0x0819 0x083E letrero_round ROUND: 32 por 8 puntos, de un solo color
+D 0x083E 0x093E grada_1 La parte mas alta del fondo: 32 por 56 puntos, y sus colores, uno por caracter
+D 0x093E 0x09E4 grada_2 La siguiente: 24 por 48 puntos, y sus colores, uno por caracter
+D 0x09E4 0x0A54 grada_3 La siguiente: 24 por 32 puntos, y sus colores, uno por caracter
+D 0x0A54 0x0AA9 grada_4 La mas baja: 24 por 24 puntos, y sus colores, uno por caracter
+D 0x0AA9 0x0B76 pecho El pecho, debajo de cada cara: 40 por 40 puntos, de un solo color
+D 0x0B76 0x0BDB cara_de_poli La cara de Poli Diaz: 32 por 24 puntos, de un solo color
+D 0x0BDB 0x0C40 cara_sparring La cara del sparring: 32 por 24 puntos, de un solo color
+D 0x0C40 0x0CA5 cara_jacobsen La cara de Jacobsen: 32 por 24 puntos, de un solo color
+D 0x0CA5 0x0D0A cara_hernando La cara de Hernando: 32 por 24 puntos, de un solo color
+D 0x0D0A 0x0D6F cara_de_lorenzi La cara de De Lorenzi: 32 por 24 puntos, de un solo color
+D 0x0D6F 0x0DD4 cara_cassi La cara de Cassi: 32 por 24 puntos, de un solo color
+D 0x0DD4 0x0E39 cara_whitaker La cara de Whitaker: 32 por 24 puntos, de un solo color
+D 0x0E39 0x0E46 letra_a A, de ataque: 8 por 8 puntos, de un solo color
+D 0x0E46 0x0E53 letra_d D, de defensa: 8 por 8 puntos, de un solo color
+D 0x0E53 0x0E60 letra_ninguna El hueco: 8 por 8 puntos, de un solo color
+D 0x0E60 0x0E88 campana_1 El martillo en la campana: 16 por 16 puntos, y sus colores, uno por caracter
+D 0x0E88 0x0EB0 campana_2 El martillo, fuera: 16 por 16 puntos, y sus colores, uno por caracter
+D 0x0EB0 0x0F7D suelto_busto Un boxeador de medio cuerpo que no usa nadie: 40 por 40 puntos, de un solo color
+D 0x0F7D 0x1003 pieza_0F7D 24 por 22 puntos, con su mascara (Poli Diaz)
+D 0x1003 0x108F pieza_1003 24 por 23 puntos, con su mascara (Poli Diaz)
+D 0x108F 0x111B pieza_108F 24 por 23 puntos, con su mascara (Poli Diaz)
+D 0x111B 0x11A7 pieza_111B 24 por 23 puntos, con su mascara (Poli Diaz)
+D 0x11A7 0x11E9 pieza_11A7 16 por 16 puntos, con su mascara (Poli Diaz)
+D 0x11E9 0x122B pieza_11E9 16 por 16 puntos, con su mascara (Poli Diaz)
+D 0x122B 0x126D pieza_122B 16 por 16 puntos, con su mascara (Poli Diaz)
+D 0x126D 0x12CF pieza_126D 24 por 16 puntos, con su mascara (Poli Diaz)
+D 0x12CF 0x1331 pieza_12CF 24 por 16 puntos, con su mascara (Poli Diaz)
+D 0x1331 0x1399 pieza_1331 24 por 17 puntos, con su mascara (Poli Diaz)
+D 0x1399 0x142B pieza_1399 24 por 24 puntos, con su mascara (Poli Diaz)
+D 0x142B 0x148D pieza_142B 24 por 16 puntos, con su mascara (Poli Diaz)
+D 0x148D 0x14EF pieza_148D 24 por 16 puntos, con su mascara (Poli Diaz)
+D 0x14EF 0x1569 pieza_14EF 24 por 20 puntos, con su mascara (Poli Diaz)
+D 0x1569 0x15E3 pieza_1569 24 por 20 puntos, con su mascara (Poli Diaz)
+D 0x15E3 0x1665 pieza_15E3 32 por 16 puntos, con su mascara (Poli Diaz)
+D 0x1665 0x16C7 pieza_1665 24 por 16 puntos, con su mascara (Poli Diaz)
+D 0x16C7 0x1729 pieza_16C7 24 por 16 puntos, con su mascara (Poli Diaz)
+D 0x1729 0x17BB pieza_1729 24 por 24 puntos, con su mascara (Poli Diaz)
+D 0x17BB 0x184D pieza_17BB 24 por 24 puntos, con su mascara (Poli Diaz)
+D 0x184D 0x18AF pieza_184D 24 por 16 puntos, con su mascara (Poli Diaz)
+D 0x18AF 0x1911 pieza_18AF 24 por 16 puntos, con su mascara (Poli Diaz)
+D 0x1911 0x1973 suelto_pieza_1911 24 por 16 puntos: no la usa ninguna figura
+D 0x1973 0x19D5 suelto_pieza_1973 24 por 16 puntos: no la usa ninguna figura
+D 0x19D5 0x1A55 pieza_19D5 24 por 21 puntos, con su mascara (Poli Diaz)
+D 0x1A55 0x1AE1 pieza_1A55 24 por 23 puntos, con su mascara (Poli Diaz)
+D 0x1AE1 0x1B6D pieza_1AE1 24 por 23 puntos, con su mascara (Poli Diaz)
+D 0x1B6D 0x1BFF pieza_1B6D 24 por 24 puntos, con su mascara (Poli Diaz)
+D 0x1BFF 0x1C41 pieza_1BFF 16 por 16 puntos, con su mascara (Poli Diaz)
+D 0x1C41 0x1C83 pieza_1C41 16 por 16 puntos, con su mascara (Poli Diaz)
+D 0x1C83 0x1CC5 pieza_1C83 16 por 16 puntos, con su mascara (Poli Diaz)
+D 0x1CC5 0x1D27 pieza_1CC5 24 por 16 puntos, con su mascara (Poli Diaz)
+D 0x1D27 0x1D89 pieza_1D27 24 por 16 puntos, con su mascara (Poli Diaz)
+D 0x1D89 0x1DEB pieza_1D89 24 por 16 puntos, con su mascara (Poli Diaz)
+D 0x1DEB 0x1E7D pieza_1DEB 24 por 24 puntos, con su mascara (Poli Diaz)
+D 0x1E7D 0x1F0F pieza_1E7D 24 por 24 puntos, con su mascara (Poli Diaz)
+D 0x1F0F 0x1FA1 suelto_pieza_1F0F 24 por 24 puntos: no la usa ninguna figura
+D 0x1FA1 0x2033 suelto_pieza_1FA1 24 por 24 puntos: no la usa ninguna figura
+D 0x2033 0x20C5 pieza_2033 24 por 24 puntos, con su mascara (Poli Diaz)
+D 0x20C5 0x2157 pieza_20C5 24 por 24 puntos, con su mascara (Poli Diaz)
+D 0x2157 0x21E9 pieza_2157 24 por 24 puntos, con su mascara (Poli Diaz)
+D 0x21E9 0x227B pieza_21E9 24 por 24 puntos, con su mascara (Poli Diaz)
+D 0x227B 0x230D pieza_227B 24 por 24 puntos, con su mascara (Poli Diaz)
+D 0x230D 0x236F pieza_230D 24 por 16 puntos, con su mascara (Poli Diaz)
+D 0x236F 0x240D pieza_236F 24 por 26 puntos, con su mascara (Poli Diaz)
+D 0x240D 0x244F pieza_240D 16 por 16 puntos, con su mascara (Hernando y el segundo jugador)
+D 0x244F 0x2491 pieza_244F 16 por 16 puntos, con su mascara (Hernando y el segundo jugador)
+D 0x2491 0x24D3 pieza_2491 16 por 16 puntos, con su mascara (Hernando y el segundo jugador)
+D 0x24D3 0x2515 pieza_24D3 16 por 16 puntos, con su mascara (De Lorenzi y Cassi)
+D 0x2515 0x2557 pieza_2515 16 por 16 puntos, con su mascara (De Lorenzi y Cassi)
+D 0x2557 0x2599 pieza_2557 16 por 16 puntos, con su mascara (De Lorenzi y Cassi)
+D 0x2599 0x25DB pieza_2599 16 por 16 puntos, con su mascara (Jacobsen y Whitaker)
+D 0x25DB 0x261D pieza_25DB 16 por 16 puntos, con su mascara (Jacobsen y Whitaker)
+D 0x261D 0x265F pieza_261D 16 por 16 puntos, con su mascara (Jacobsen y Whitaker)
+D 0x265F 0x26A1 pieza_265F 16 por 16 puntos, con su mascara (Hernando y el segundo jugador)
+D 0x26A1 0x26E3 pieza_26A1 16 por 16 puntos, con su mascara (Hernando y el segundo jugador)
+D 0x26E3 0x2725 pieza_26E3 16 por 16 puntos, con su mascara (Hernando y el segundo jugador)
+D 0x2725 0x2767 pieza_2725 16 por 16 puntos, con su mascara (De Lorenzi y Cassi)
+D 0x2767 0x27A9 pieza_2767 16 por 16 puntos, con su mascara (De Lorenzi y Cassi)
+D 0x27A9 0x27EB pieza_27A9 16 por 16 puntos, con su mascara (De Lorenzi y Cassi)
+D 0x27EB 0x282D pieza_27EB 16 por 16 puntos, con su mascara (Jacobsen y Whitaker)
+D 0x282D 0x286F pieza_282D 16 por 16 puntos, con su mascara (Jacobsen y Whitaker)
+D 0x286F 0x28B1 pieza_286F 16 por 16 puntos, con su mascara (Jacobsen y Whitaker)
+D 0x28B1 0x2913 pieza_28B1 24 por 16 puntos, con su mascara (Jacobsen y Whitaker)
+D 0x2913 0x2955 pieza_2913 16 por 16 puntos, con su mascara (Poli Diaz con el sparring)
+D 0x2955 0x2997 pieza_2955 16 por 16 puntos, con su mascara (Poli Diaz con el sparring)
+D 0x2997 0x29D9 pieza_2997 16 por 16 puntos, con su mascara (Poli Diaz con el sparring)
+D 0x29D9 0x2A1B pieza_29D9 16 por 16 puntos, con su mascara (el sparring)
+D 0x2A1B 0x2A5D pieza_2A1B 16 por 16 puntos, con su mascara (el sparring)
+D 0x2A5D 0x2A9F pieza_2A5D 16 por 16 puntos, con su mascara (el sparring)
+D 0x2A9F 0x2AE1 pieza_2A9F 16 por 16 puntos, con su mascara (Poli Diaz con el sparring)
+D 0x2AE1 0x2B23 pieza_2AE1 16 por 16 puntos, con su mascara (Poli Diaz con el sparring)
+D 0x2B23 0x2B65 pieza_2B23 16 por 16 puntos, con su mascara (Poli Diaz con el sparring)
+D 0x2B65 0x2BC7 suelto_pieza_2B65 24 por 16 puntos: no la usa ninguna figura
+D 0x2BC7 0x2C09 pieza_2BC7 16 por 16 puntos, con su mascara (el sparring)
+D 0x2C09 0x2C4B pieza_2C09 16 por 16 puntos, con su mascara (el sparring)
+D 0x2C4B 0x2C8D pieza_2C4B 16 por 16 puntos, con su mascara (el sparring)
+D 0x2C8D 0x2CEF pieza_2C8D 24 por 16 puntos, con su mascara (el sparring)
+D 0x2CEF 0x2D71 pieza_2CEF 16 por 32 puntos, con su mascara (el arbitro)
+D 0x2D71 0x2DF3 pieza_2D71 16 por 32 puntos, con su mascara (el arbitro)
+D 0x2DF3 0x2E75 pieza_2DF3 16 por 32 puntos, con su mascara (el arbitro)
+D 0x2E75 0x2EF7 pieza_2E75 16 por 32 puntos, con su mascara (el arbitro)
+D 0x2EF7 0x2F21 pieza_2EF7 16 por 10 puntos, con su mascara (el arbitro)
+D 0x2F21 0x2F3F pieza_2F21 16 por 7 puntos, con su mascara (el arbitro)
+D 0x2F3F 0x2F5B pieza_2F3F 8 por 13 puntos, con su mascara (el arbitro)
+D 0x2F5B 0x304D pieza_2F5B 24 por 40 puntos, con su mascara (la chica del cartel)
+D 0x304D 0x313F pieza_304D 24 por 40 puntos, con su mascara (la chica del cartel)
+D 0x313F 0x3231 pieza_313F 24 por 40 puntos, con su mascara (la chica del cartel)
+D 0x3231 0x3323 pieza_3231 24 por 40 puntos, con su mascara (la chica del cartel)
+D 0x3323 0x3345 pieza_3323 8 por 16 puntos, con su mascara (la chica del cartel)
+D 0x3345 0x3387 pieza_3345 16 por 16 puntos, con su mascara (la chica del cartel)
+D 0x3387 0x33C9 pieza_3387 16 por 16 puntos, con su mascara (Poli Diaz)
+D 0x33C9 0x340B pieza_33C9 16 por 16 puntos, con su mascara (Poli Diaz)
+D 0x340B 0x344D pieza_340B 16 por 16 puntos, con su mascara (Poli Diaz)
+D 0x344D 0x34AF pieza_344D 16 por 24 puntos, con su mascara (la chica del cartel)
+D 0x34AF 0x3511 suelto_pieza_34AF 16 por 24 puntos: no la usa ninguna figura
+D 0x3511 0x3593 suelto_pieza_3511 16 por 32 puntos: no la usa ninguna figura
+D 0x3593 0x35D5 pieza_3593 16 por 16 puntos, con su mascara (la chica del cartel)
+D 0x35D5 0x3637 suelto_pieza_35D5 16 por 24 puntos: no la usa ninguna figura
+D 0x3637 0x3699 suelto_pieza_3637 16 por 24 puntos: no la usa ninguna figura
+D 0x3699 0x371B suelto_pieza_3699 16 por 32 puntos: no la usa ninguna figura
+D 0x371B 0x377D suelto_pieza_371B 16 por 24 puntos: no la usa ninguna figura
+D 0x377D 0x37DF suelto_pieza_377D 16 por 24 puntos: no la usa ninguna figura
+D 0x37DF 0x3861 suelto_pieza_37DF 16 por 32 puntos: no la usa ninguna figura
+D 0x3861 0x3903 suelto_pieza_3861 16 por 40 puntos: no la usa ninguna figura
+D 0x3903 0x3A45 suelto_pieza_3903 32 por 40 puntos: no la usa ninguna figura
+D 0x3A45 0x3A77 pieza_3A45 24 por 8 puntos, con su mascara (el sparring)
+D 0x3A77 0x3AA9 pieza_3A77 24 por 8 puntos, con su mascara (el sparring)
+D 0x3AA9 0x3ADB pieza_3AA9 24 por 8 puntos, con su mascara (el sparring)
+D 0x3ADB 0x3B0D pieza_3ADB 24 por 8 puntos, con su mascara (el sparring)
+D 0x3B0D 0x3B3F pieza_3B0D 24 por 8 puntos, con su mascara (el sparring)
+D 0x3B3F 0x3B71 pieza_3B3F 24 por 8 puntos, con su mascara (el sparring)
+D 0x3B71 0x3BA3 pieza_3B71 24 por 8 puntos, con su mascara (el sparring)
+D 0x3BA3 0x3BD5 pieza_3BA3 24 por 8 puntos, con su mascara (el sparring)
+D 0x3BD5 0x3C07 pieza_3BD5 24 por 8 puntos, con su mascara (el sparring)
+D 0x3C07 0x3C39 pieza_3C07 24 por 8 puntos, con su mascara (el sparring)
+D 0x3C39 0x3CB3 pieza_3C39 24 por 20 puntos, con su mascara (el sparring)
+D 0x3CB3 0x3CC2 figura_3CB3 Poli Diaz con el sparring: 3 piezas, con su sitio y su dibujo
+D 0x3CC2 0x3CD1 figura_3CC2 Poli Diaz con el sparring: 3 piezas, con su sitio y su dibujo
+D 0x3CD1 0x3CE0 figura_3CD1 Poli Diaz con el sparring: 3 piezas, con su sitio y su dibujo
+D 0x3CE0 0x3CEF figura_3CE0 Poli Diaz con el sparring: 3 piezas, con su sitio y su dibujo
+D 0x3CEF 0x3CFE figura_3CEF Poli Diaz con el sparring: 3 piezas, con su sitio y su dibujo
+D 0x3CFE 0x3D0D figura_3CFE Poli Diaz con el sparring: 3 piezas, con su sitio y su dibujo
+D 0x3D0D 0x3D1C figura_3D0D Poli Diaz con el sparring: 3 piezas, con su sitio y su dibujo
+D 0x3D1C 0x3D2B figura_3D1C Poli Diaz con el sparring: 3 piezas, con su sitio y su dibujo
+D 0x3D2B 0x3D3A suelto_figura_3D2B 3 piezas: no la usa nadie
+D 0x3D3A 0x3D49 suelto_figura_3D3A 3 piezas: no la usa nadie
+D 0x3D49 0x3D58 figura_3D49 Poli Diaz con el sparring: 3 piezas, con su sitio y su dibujo
+D 0x3D58 0x3D67 figura_3D58 Poli Diaz con el sparring: 3 piezas, con su sitio y su dibujo
+D 0x3D67 0x3D76 figura_3D67 Poli Diaz con el sparring: 3 piezas, con su sitio y su dibujo
+D 0x3D76 0x3D85 figura_3D76 Poli Diaz con el sparring: 3 piezas, con su sitio y su dibujo
+D 0x3D85 0x3D94 figura_3D85 Poli Diaz con el sparring: 3 piezas, con su sitio y su dibujo
+D 0x3D94 0x3DA3 figura_3D94 Poli Diaz con el sparring: 3 piezas, con su sitio y su dibujo
+D 0x3DA3 0x3DB2 figura_3DA3 Poli Diaz con el sparring: 3 piezas, con su sitio y su dibujo
+D 0x3DB2 0x3DC1 figura_3DB2 Poli Diaz con el sparring: 3 piezas, con su sitio y su dibujo
+D 0x3DC1 0x3DD0 figura_3DC1 Poli Diaz con el sparring: 3 piezas, con su sitio y su dibujo
+D 0x3DD0 0x3DDF figura_3DD0 Poli Diaz con el sparring: 3 piezas, con su sitio y su dibujo
+D 0x3DDF 0x3DEA figura_3DDF Poli Diaz con el sparring: 2 piezas, con su sitio y su dibujo
+D 0x3DEA 0x3DF5 figura_3DEA Poli Diaz con el sparring: 2 piezas, con su sitio y su dibujo
+D 0x3DF5 0x3E00 figura_3DF5 Poli Diaz con el sparring: 2 piezas, con su sitio y su dibujo
+D 0x3E00 0x3E0F figura_3E00 Poli Diaz con el sparring: 3 piezas, con su sitio y su dibujo
+D 0x3E0F 0x3E1E figura_3E0F Poli Diaz con el sparring: 3 piezas, con su sitio y su dibujo
+D 0x3E1E 0x3E2D figura_3E1E Poli Diaz con el sparring: 3 piezas, con su sitio y su dibujo
+D 0x3E2D 0x3E3C figura_3E2D Poli Diaz con el sparring: 3 piezas, con su sitio y su dibujo
+D 0x3E3C 0x3E4B figura_3E3C Poli Diaz con el sparring: 3 piezas, con su sitio y su dibujo
+D 0x3E4B 0x3E5A figura_3E4B Poli Diaz con el sparring: 3 piezas, con su sitio y su dibujo
+D 0x3E5A 0x3E69 figura_3E5A Poli Diaz con el sparring: 3 piezas, con su sitio y su dibujo
+D 0x3E69 0x3E78 figura_3E69 Poli Diaz con el sparring: 3 piezas, con su sitio y su dibujo
+D 0x3E78 0x3E87 suelto_figura_3E78 3 piezas: no la usa nadie
+D 0x3E87 0x3E96 suelto_figura_3E87 3 piezas: no la usa nadie
+D 0x3E96 0x3EA5 figura_3E96 Poli Diaz con el sparring: 3 piezas, con su sitio y su dibujo
+D 0x3EA5 0x3EB4 figura_3EA5 Poli Diaz con el sparring: 3 piezas, con su sitio y su dibujo
+D 0x3EB4 0x3EC3 figura_3EB4 Poli Diaz con el sparring: 3 piezas, con su sitio y su dibujo
+D 0x3EC3 0x3ED2 figura_3EC3 Poli Diaz con el sparring: 3 piezas, con su sitio y su dibujo
+D 0x3ED2 0x3EE1 figura_3ED2 Poli Diaz con el sparring: 3 piezas, con su sitio y su dibujo
+D 0x3EE1 0x3EF0 figura_3EE1 Poli Diaz con el sparring: 3 piezas, con su sitio y su dibujo
+D 0x3EF0 0x3EFF figura_3EF0 Poli Diaz con el sparring: 3 piezas, con su sitio y su dibujo
+D 0x3EFF 0x3F0E figura_3EFF Poli Diaz con el sparring: 3 piezas, con su sitio y su dibujo
+D 0x3F0E 0x3F19 figura_3F0E Poli Diaz con el sparring: 2 piezas, con su sitio y su dibujo
+D 0x3F19 0x5019 ventana Donde se monta la escena: 32 por 17 caracteres. En la cinta trae una ya pintada
+D 0x5019 0x5239 colores_de_la_ventana Uno por caracter, a la manera del Spectrum
+D 0x5239 0x5291 piezas_del_tablero Once dibujos de 8 por 8: el tablero, sus bordes y las barras de energia
+D 0x5291 0x52A0 figura_5291 De Lorenzi y Cassi: 3 piezas, con su sitio y su dibujo
+D 0x52A0 0x52AF figura_52A0 De Lorenzi y Cassi: 3 piezas, con su sitio y su dibujo
+D 0x52AF 0x52BE figura_52AF De Lorenzi y Cassi: 3 piezas, con su sitio y su dibujo
+D 0x52BE 0x52CD figura_52BE De Lorenzi y Cassi: 3 piezas, con su sitio y su dibujo
+D 0x52CD 0x52DC figura_52CD De Lorenzi y Cassi: 3 piezas, con su sitio y su dibujo
+D 0x52DC 0x52EB figura_52DC De Lorenzi y Cassi: 3 piezas, con su sitio y su dibujo
+D 0x52EB 0x52FA figura_52EB De Lorenzi y Cassi: 3 piezas, con su sitio y su dibujo
+D 0x52FA 0x5309 figura_52FA De Lorenzi y Cassi: 3 piezas, con su sitio y su dibujo
+D 0x5309 0x5318 suelto_figura_5309 3 piezas: no la usa nadie
+D 0x5318 0x5327 suelto_figura_5318 3 piezas: no la usa nadie
+D 0x5327 0x5336 figura_5327 De Lorenzi y Cassi: 3 piezas, con su sitio y su dibujo
+D 0x5336 0x5345 figura_5336 De Lorenzi y Cassi: 3 piezas, con su sitio y su dibujo
+D 0x5345 0x5354 figura_5345 De Lorenzi y Cassi: 3 piezas, con su sitio y su dibujo
+D 0x5354 0x5363 figura_5354 De Lorenzi y Cassi: 3 piezas, con su sitio y su dibujo
+D 0x5363 0x5372 figura_5363 De Lorenzi y Cassi: 3 piezas, con su sitio y su dibujo
+D 0x5372 0x5381 figura_5372 De Lorenzi y Cassi: 3 piezas, con su sitio y su dibujo
+D 0x5381 0x5390 figura_5381 De Lorenzi y Cassi: 3 piezas, con su sitio y su dibujo
+D 0x5390 0x539F figura_5390 De Lorenzi y Cassi: 3 piezas, con su sitio y su dibujo
+D 0x539F 0x53AE figura_539F De Lorenzi y Cassi: 3 piezas, con su sitio y su dibujo
+D 0x53AE 0x53BD figura_53AE De Lorenzi y Cassi: 3 piezas, con su sitio y su dibujo
+D 0x53BD 0x53C8 figura_53BD De Lorenzi y Cassi: 2 piezas, con su sitio y su dibujo
+D 0x53C8 0x53D3 figura_53C8 De Lorenzi y Cassi: 2 piezas, con su sitio y su dibujo
+D 0x53D3 0x53DE figura_53D3 De Lorenzi y Cassi: 2 piezas, con su sitio y su dibujo
+D 0x53DE 0x53ED figura_53DE De Lorenzi y Cassi: 3 piezas, con su sitio y su dibujo
+D 0x53ED 0x53FC figura_53ED De Lorenzi y Cassi: 3 piezas, con su sitio y su dibujo
+D 0x53FC 0x540B figura_53FC De Lorenzi y Cassi: 3 piezas, con su sitio y su dibujo
+D 0x540B 0x541A figura_540B De Lorenzi y Cassi: 3 piezas, con su sitio y su dibujo
+D 0x541A 0x5429 figura_541A De Lorenzi y Cassi: 3 piezas, con su sitio y su dibujo
+D 0x5429 0x5438 figura_5429 De Lorenzi y Cassi: 3 piezas, con su sitio y su dibujo
+D 0x5438 0x5447 figura_5438 De Lorenzi y Cassi: 3 piezas, con su sitio y su dibujo
+D 0x5447 0x5456 figura_5447 De Lorenzi y Cassi: 3 piezas, con su sitio y su dibujo
+D 0x5456 0x5465 suelto_figura_5456 3 piezas: no la usa nadie
+D 0x5465 0x5474 suelto_figura_5465 3 piezas: no la usa nadie
+D 0x5474 0x5483 figura_5474 De Lorenzi y Cassi: 3 piezas, con su sitio y su dibujo
+D 0x5483 0x5492 figura_5483 De Lorenzi y Cassi: 3 piezas, con su sitio y su dibujo
+D 0x5492 0x54A1 figura_5492 De Lorenzi y Cassi: 3 piezas, con su sitio y su dibujo
+D 0x54A1 0x54B0 figura_54A1 De Lorenzi y Cassi: 3 piezas, con su sitio y su dibujo
+D 0x54B0 0x54BF figura_54B0 De Lorenzi y Cassi: 3 piezas, con su sitio y su dibujo
+D 0x54BF 0x54CE figura_54BF De Lorenzi y Cassi: 3 piezas, con su sitio y su dibujo
+D 0x54CE 0x54DD figura_54CE De Lorenzi y Cassi: 3 piezas, con su sitio y su dibujo
+D 0x54DD 0x54EC figura_54DD De Lorenzi y Cassi: 3 piezas, con su sitio y su dibujo
+D 0x54EC 0x54F7 figura_54EC De Lorenzi y Cassi: 2 piezas, con su sitio y su dibujo
+D 0x54F7 0x550A figura_54F7 Jacobsen y Whitaker: 4 piezas, con su sitio y su dibujo
+D 0x550A 0x551D figura_550A Jacobsen y Whitaker: 4 piezas, con su sitio y su dibujo
+D 0x551D 0x5530 figura_551D Jacobsen y Whitaker: 4 piezas, con su sitio y su dibujo
+D 0x5530 0x5543 figura_5530 Jacobsen y Whitaker: 4 piezas, con su sitio y su dibujo
+D 0x5543 0x5556 figura_5543 Jacobsen y Whitaker: 4 piezas, con su sitio y su dibujo
+D 0x5556 0x5569 figura_5556 Jacobsen y Whitaker: 4 piezas, con su sitio y su dibujo
+D 0x5569 0x557C figura_5569 Jacobsen y Whitaker: 4 piezas, con su sitio y su dibujo
+D 0x557C 0x558F figura_557C Jacobsen y Whitaker: 4 piezas, con su sitio y su dibujo
+D 0x558F 0x55A2 suelto_figura_558F 4 piezas: no la usa nadie
+D 0x55A2 0x55B5 suelto_figura_55A2 4 piezas: no la usa nadie
+D 0x55B5 0x55C8 figura_55B5 Jacobsen y Whitaker: 4 piezas, con su sitio y su dibujo
+D 0x55C8 0x55DB figura_55C8 Jacobsen y Whitaker: 4 piezas, con su sitio y su dibujo
+D 0x55DB 0x55EE figura_55DB Jacobsen y Whitaker: 4 piezas, con su sitio y su dibujo
+D 0x55EE 0x5601 figura_55EE Jacobsen y Whitaker: 4 piezas, con su sitio y su dibujo
+D 0x5601 0x5614 figura_5601 Jacobsen y Whitaker: 4 piezas, con su sitio y su dibujo
+D 0x5614 0x5627 figura_5614 Jacobsen y Whitaker: 4 piezas, con su sitio y su dibujo
+D 0x5627 0x563A figura_5627 Jacobsen y Whitaker: 4 piezas, con su sitio y su dibujo
+D 0x563A 0x564D figura_563A Jacobsen y Whitaker: 4 piezas, con su sitio y su dibujo
+D 0x564D 0x5660 figura_564D Jacobsen y Whitaker: 4 piezas, con su sitio y su dibujo
+D 0x5660 0x5673 figura_5660 Jacobsen y Whitaker: 4 piezas, con su sitio y su dibujo
+D 0x5673 0x5682 figura_5673 Jacobsen y Whitaker: 3 piezas, con su sitio y su dibujo
+D 0x5682 0x5691 figura_5682 Jacobsen y Whitaker: 3 piezas, con su sitio y su dibujo
+D 0x5691 0x56A0 figura_5691 Jacobsen y Whitaker: 3 piezas, con su sitio y su dibujo
+D 0x56A0 0x56B3 figura_56A0 Jacobsen y Whitaker: 4 piezas, con su sitio y su dibujo
+D 0x56B3 0x56C6 figura_56B3 Jacobsen y Whitaker: 4 piezas, con su sitio y su dibujo
+D 0x56C6 0x56D9 figura_56C6 Jacobsen y Whitaker: 4 piezas, con su sitio y su dibujo
+D 0x56D9 0x56EC figura_56D9 Jacobsen y Whitaker: 4 piezas, con su sitio y su dibujo
+D 0x56EC 0x56FF figura_56EC Jacobsen y Whitaker: 4 piezas, con su sitio y su dibujo
+D 0x56FF 0x5712 figura_56FF Jacobsen y Whitaker: 4 piezas, con su sitio y su dibujo
+D 0x5712 0x5725 figura_5712 Jacobsen y Whitaker: 4 piezas, con su sitio y su dibujo
+D 0x5725 0x5738 figura_5725 Jacobsen y Whitaker: 4 piezas, con su sitio y su dibujo
+D 0x5738 0x574B suelto_figura_5738 4 piezas: no la usa nadie
+D 0x574B 0x575E suelto_figura_574B 4 piezas: no la usa nadie
+D 0x575E 0x5771 figura_575E Jacobsen y Whitaker: 4 piezas, con su sitio y su dibujo
+D 0x5771 0x5784 figura_5771 Jacobsen y Whitaker: 4 piezas, con su sitio y su dibujo
+D 0x5784 0x5797 figura_5784 Jacobsen y Whitaker: 4 piezas, con su sitio y su dibujo
+D 0x5797 0x57AA figura_5797 Jacobsen y Whitaker: 4 piezas, con su sitio y su dibujo
+D 0x57AA 0x57BD figura_57AA Jacobsen y Whitaker: 4 piezas, con su sitio y su dibujo
+D 0x57BD 0x57D0 figura_57BD Jacobsen y Whitaker: 4 piezas, con su sitio y su dibujo
+D 0x57D0 0x57E3 figura_57D0 Jacobsen y Whitaker: 4 piezas, con su sitio y su dibujo
+D 0x57E3 0x57F6 figura_57E3 Jacobsen y Whitaker: 4 piezas, con su sitio y su dibujo
+D 0x57F6 0x5805 figura_57F6 Jacobsen y Whitaker: 3 piezas, con su sitio y su dibujo
+D 0x5805 0x5818 figura_5805 el sparring: 4 piezas, con su sitio y su dibujo
+D 0x5818 0x582B figura_5818 el sparring: 4 piezas, con su sitio y su dibujo
+D 0x582B 0x583E figura_582B el sparring: 4 piezas, con su sitio y su dibujo
+D 0x583E 0x5851 figura_583E el sparring: 4 piezas, con su sitio y su dibujo
+D 0x5851 0x5864 figura_5851 el sparring: 4 piezas, con su sitio y su dibujo
+D 0x5864 0x5877 figura_5864 el sparring: 4 piezas, con su sitio y su dibujo
+D 0x5877 0x588A figura_5877 el sparring: 4 piezas, con su sitio y su dibujo
+D 0x588A 0x589D figura_588A el sparring: 4 piezas, con su sitio y su dibujo
+D 0x589D 0x58B0 suelto_figura_589D 4 piezas: no la usa nadie
+D 0x58B0 0x58C3 suelto_figura_58B0 4 piezas: no la usa nadie
+D 0x58C3 0x58D6 figura_58C3 el sparring: 4 piezas, con su sitio y su dibujo
+D 0x58D6 0x58E9 figura_58D6 el sparring: 4 piezas, con su sitio y su dibujo
+D 0x58E9 0x58FC figura_58E9 el sparring: 4 piezas, con su sitio y su dibujo
+D 0x58FC 0x590F figura_58FC el sparring: 4 piezas, con su sitio y su dibujo
+D 0x590F 0x5922 figura_590F el sparring: 4 piezas, con su sitio y su dibujo
+D 0x5922 0x5935 figura_5922 el sparring: 4 piezas, con su sitio y su dibujo
+D 0x5935 0x5948 figura_5935 el sparring: 4 piezas, con su sitio y su dibujo
+D 0x5948 0x595B figura_5948 el sparring: 4 piezas, con su sitio y su dibujo
+D 0x595B 0x596E figura_595B el sparring: 4 piezas, con su sitio y su dibujo
+D 0x596E 0x5981 figura_596E el sparring: 4 piezas, con su sitio y su dibujo
+D 0x5981 0x5990 figura_5981 el sparring: 3 piezas, con su sitio y su dibujo
+D 0x5990 0x599F figura_5990 el sparring: 3 piezas, con su sitio y su dibujo
+D 0x599F 0x59AE figura_599F el sparring: 3 piezas, con su sitio y su dibujo
+D 0x59AE 0x59C1 figura_59AE el sparring: 4 piezas, con su sitio y su dibujo
+D 0x59C1 0x59D4 figura_59C1 el sparring: 4 piezas, con su sitio y su dibujo
+D 0x59D4 0x59E7 figura_59D4 el sparring: 4 piezas, con su sitio y su dibujo
+D 0x59E7 0x59FA figura_59E7 el sparring: 4 piezas, con su sitio y su dibujo
+D 0x59FA 0x5A0D figura_59FA el sparring: 4 piezas, con su sitio y su dibujo
+D 0x5A0D 0x5A20 figura_5A0D el sparring: 4 piezas, con su sitio y su dibujo
+D 0x5A20 0x5A33 figura_5A20 el sparring: 4 piezas, con su sitio y su dibujo
+D 0x5A33 0x5A46 figura_5A33 el sparring: 4 piezas, con su sitio y su dibujo
+D 0x5A46 0x5A59 suelto_figura_5A46 4 piezas: no la usa nadie
+D 0x5A59 0x5A6C suelto_figura_5A59 4 piezas: no la usa nadie
+D 0x5A6C 0x5A7F figura_5A6C el sparring: 4 piezas, con su sitio y su dibujo
+D 0x5A7F 0x5A92 figura_5A7F el sparring: 4 piezas, con su sitio y su dibujo
+D 0x5A92 0x5AA5 figura_5A92 el sparring: 4 piezas, con su sitio y su dibujo
+D 0x5AA5 0x5AB8 figura_5AA5 el sparring: 4 piezas, con su sitio y su dibujo
+D 0x5AB8 0x5ACB figura_5AB8 el sparring: 4 piezas, con su sitio y su dibujo
+D 0x5ACB 0x5ADE figura_5ACB el sparring: 4 piezas, con su sitio y su dibujo
+D 0x5ADE 0x5AF1 figura_5ADE el sparring: 4 piezas, con su sitio y su dibujo
+D 0x5AF1 0x5B04 figura_5AF1 el sparring: 4 piezas, con su sitio y su dibujo
+D 0x5B04 0x5B13 figura_5B04 el sparring: 3 piezas, con su sitio y su dibujo
+D 0x5B13 0x5B53 figuras_por_boxeador Ocho, con cuatro listas cada uno: hacia donde mira
+D 0x5B53 0x5B83 posturas_5B53 Las 24 posturas: Poli Diaz
+D 0x5B83 0x5B8B caidos_5B83 Las cuatro de la postura 20
+D 0x5B8B 0x5BBB posturas_5B8B Las 24 posturas: Poli Diaz
+D 0x5BBB 0x5BEB posturas_5BBB Las 24 posturas: Poli Diaz con el sparring
+D 0x5BEB 0x5BF3 caidos_5BEB Las cuatro de la postura 20
+D 0x5BF3 0x5C23 posturas_5BF3 Las 24 posturas: Poli Diaz con el sparring
+D 0x5C23 0x5C53 posturas_5C23 Las 24 posturas: el sparring
+D 0x5C53 0x5C5B caidos_5C53 Las cuatro de la postura 20
+D 0x5C5B 0x5C8B posturas_5C5B Las 24 posturas: el sparring
+D 0x5C8B 0x5CBB posturas_5C8B Las 24 posturas: Hernando y el segundo jugador
+D 0x5CBB 0x5CC3 caidos_5CBB Las cuatro de la postura 20
+D 0x5CC3 0x5CF3 posturas_5CC3 Las 24 posturas: Hernando y el segundo jugador
+D 0x5CF3 0x5D23 posturas_5CF3 Las 24 posturas: De Lorenzi y Cassi
+D 0x5D23 0x5D2B caidos_5D23 Las cuatro de la postura 20
+D 0x5D2B 0x5D5B posturas_5D2B Las 24 posturas: De Lorenzi y Cassi
+D 0x5D5B 0x5D8B posturas_5D5B Las 24 posturas: Jacobsen y Whitaker
+D 0x5D8B 0x5D93 caidos_5D8B Las cuatro de la postura 20
+D 0x5D93 0x5DC3 posturas_5D93 Las 24 posturas: Jacobsen y Whitaker
+D 0x5DC3 0x5DCF teclas_del_1 PAUSA, FUEGO, ARRIBA, ABAJO, IZQUIERDA, DERECHA: fila y bit
+D 0x5DCF 0x5DDB teclas_del_2 Lo mismo: el 0 y los cursores
+D 0x5DDB 0x5DFB colores_del_msx Que color del MSX es cada uno del Spectrum, normales y con brillo
+D 0x5DFB 0x5DFE tecla_apuntada Donde se guarda, y su letra
+D 0x5DFE 0x5E34 suelto_atributos No lo mira nadie
+D 0x5E34 0x5F1E letras_bajas Los dibujos de antes del espacio
+D 0x5F1E 0x5F34 colores_de_energia Los 22 caracteres de las dos barras
+D 0x5F34 0x610C letras Del espacio a la Z
+D 0x610C 0x6150 suelto_filas Diecisiete parejas de direccion y largo: no lo mira nadie
+D 0x6150 0x6160 luces_del_golpe Donde se enciende, en la foto del que recibe: cinco sitios en la cara y tres en el cuerpo
+D 0x6160 0x6166 texto_hueco_6160 Lineas de color
+D 0x6166 0x616A texto_hueco_6166 Lineas de color
+D 0x616A 0x616E texto_hueco_616A Lineas de color
+D 0x616E 0x6172 texto_hueco_616E Lineas de color
+D 0x6172 0x6176 texto_hueco_6172 Lineas de color
+D 0x6176 0x617A texto_hueco_6176 Lineas de color
+D 0x617A 0x6185 texto_poli_617A POLI
+D 0x6185 0x6190 texto_sparr_6185 SPARR
+D 0x6190 0x6192 texto_hueco_6190 Lineas de color
+D 0x6192 0x61AE puntos Los de los doce asaltos
+D 0x61AE 0x61C6 sitios_de_los_puntos Linea y columna de cada asalto
+D 0x61C6 0x61D6 ficha_1 X, Y, marcas, donde pega, energia, figuras, postura
+D 0x61D6 0x61E6 ficha_2 El segundo
+D 0x61E6 0x61F6 ficha_del_arbitro_d El arbitro, o la chica del cartel
+D 0x61F6 0x6205 cuentas_del_rival Lo que espera
+D 0x6205 0x6269 publico Veinte: X, Y, postura y su lista
+D 0x6269 0x6272 van_con_el_1 Nueve que aplauden al primero
+D 0x6272 0x627D van_con_el_2 Los del segundo
+D 0x627D 0x629C tablero_baja Los pasos: cae y rebota
+D 0x629C 0x62AC tablero_sube Los pasos
+D 0x62AC 0x62BA salida_del_1 Como empieza la ficha
+D 0x62BA 0x62C8 salida_del_2 Como empieza, con dos jugadores
+D 0x62C8 0x62D4 salidas_de_los_rivales Donde esta la de cada uno
+D 0x62D4 0x62E2 salida_sparring Rapidez 5
+D 0x62E2 0x62F0 salida_hernando Rapidez 7
+D 0x62F0 0x62FE salida_de_lorenzi Rapidez 8
+D 0x62FE 0x630C salida_jacobsen Rapidez 9
+D 0x630C 0x631A salida_cassi Rapidez 8
+D 0x631A 0x6328 salida_whitaker Rapidez 10
+D 0x6328 0x6330 repartos Los cuatro del publico
+D 0x6330 0x6380 publico_repartido Con quien va cada uno, de cuatro maneras
+D 0x6380 0x6395 texto_primer_jugador_6380 PRIMER JUGADOR
+D 0x6395 0x63AA texto_segundo_jugador_6395 SEGUNDO JUGADOR
+D 0x63AA 0x63BD texto_un_jugador_63AA UN JUGADOR
+D 0x63BD 0x63D0 texto_dos_jugadores_63BD DOS JUGADORES
+D 0x63D0 0x6408 texto_1_primer_jugador_2_segundo_63D0 1.- PRIMER JUGADOR 2.- SEGUNDO JUGADOR
+D 0x6408 0x6448 texto_1_teclado_2_redefinir_3_jo_6408 1.- TECLADO 2.- REDEFINIR 3.- JOYSTICK
+D 0x6448 0x64BE texto_1_un_jugador_2_controles_3_6448 1.- UN JUGADOR 2.- CONTROLES 3.- ENTRAR NOMBRES 4.- DURACION 0.- PELEAR
+D 0x64BE 0x6515 texto_pausa_fuego_arriba_abajo_i_64BE PAUSA...... FUEGO...... ARRIBA..... ABAJO...... IZQUIERDA.. DERECHA....
+D 0x6515 0x6571 texto_1_30_segundos_2_1_minuto_3_6515 1.- 30 SEGUNDOS 2.- 1 MINUTO 3.- 2 MINUTOS 4.- 3 MINUTOS
+D 0x6571 0x65B7 texto_1_3_asaltos_2_6_asaltos_3_6571 1.- 3 ASALTOS 2.- 6 ASALTOS 3.- 12 ASALTOS
+D 0x65B7 0x65BD texto_hueco_65B7 Lineas de color
+D 0x65BD 0x6640 texto_no_lo_has_hecho_mal_pero_n_65BD NO LO HAS HECHO MAL, PERO NO HAS LOGRADO VENCERLE POR KO. AHORA TENDRAS QUE ESPERAR LO QUE DIGAN LOS JUECES. S
+D 0x6640 0x66C9 texto_no_lo_has_hecho_mal_pero_n_6640 NO LO HAS HECHO MAL, PERO NO HAS LOGRADO VENCERLE POR KO. SEGUN TU ENTRENADOR, RICARDO, HAS HECHO LA SIGUIENTE
+D 0x66C9 0x6719 texto_muy_bien_has_logrado_vence_66C9 MUY BIEN HAS LOGRADO VENCERLE POR KO. AHORA DISFRUTA TU VICTORIA
+D 0x6719 0x6783 texto_has_vencido_por_ko_segun_r_6719 HAS VENCIDO POR KO. SEGUN RICARDO, TU ENTRENADOR, YA PUEDES LUCHAR POR EL TITULO DE ESPA?A
+D 0x6783 0x67F3 texto_no_lo_has_hecho_mal_pero_h_6783 NO LO HAS HECHO MAL, PERO HAS PERDIDO POR KO. AHORA TENDRAS QUE VER COMO LO CELEBRA TU CONTRARIO
+D 0x67F3 0x685D texto_has_perdido_por_ko_segun_r_67F3 HAS PERDIDO POR KO SEGUN RICARDO, TU ENTRENADOR, NO PUEDES LUCHAR POR EL TITULO DE ESPA?A
+D 0x685D 0x68AC texto_muy_bien_has_vencido_por_k_685D MUY BIEN HAS VENCIDO POR KO TECNICO. AHORA DISFRUTA TU VICTORIA
+D 0x68AC 0x691E texto_has_vencido_por_ko_tecnico_68AC HAS VENCIDO POR KO TECNICO. SEGUN RICARDO, TU ENTRENADOR, YA PUEDES LUCHAR POR EL TITULO DE ESPA?A
+D 0x691E 0x6996 texto_no_lo_has_hecho_mal_pero_h_691E NO LO HAS HECHO MAL, PERO HAS PERDIDO POR KO TECNICO. AHORA TENDRAS QUE VER COMO LO CELEBRA TU CONTRARIO
+D 0x6996 0x6A09 texto_has_perdido_por_ko_tecnico_6996 HAS PERDIDO POR KO TECNICO. SEGUN RICARDO, TU ENTRENADOR, NO PUEDES LUCHAR POR EL TITULO DE ESPA?A
+D 0x6A09 0x6A22 texto_y_el_ganador_es_6A09 Y EL GANADOR ES....
+D 0x6A22 0x6A3A texto_con_lo_que_6A22 CON LO QUE....
+D 0x6A3A 0x6AAA texto_muy_bien_hecho_has_consegu_6A3A MUY BIEN HECHO. HAS CONSEGUIDO ALCANZAR EL CINTURON UNIFICADO DE LA CATEGORIA DE LOS PESOS LIGEROS
+D 0x6AAA 0x6AC5 texto_player1_player2_6AAA PLAYER1: PLAYER2:
+D 0x6AC5 0x6AD3 texto_sparr_6AC5 SPARR
+D 0x6AD3 0x6AE1 texto_poli_6AD3 POLI
+D 0x6AE1 0x6AE5 texto_hueco_6AE1 Lineas de color
+D 0x6AE5 0x6B03 nombres_cortos Los seis rivales, de cinco letras
+D 0x6B03 0x6B0F parejas_del_cartel Que dos caras salen
+D 0x6B0F 0x6B1B carteles_del_titulo El texto de cada combate
+D 0x6B1B 0x6B79 texto_entrenamiento_con_sparring_6B1B ENTRENAMIENTO CON SPARRING NO PODRAS LUCHAR HASTA QUE NO SEAS CAPAZ DE VENCERLO.
+D 0x6B79 0x6BCC texto_campeonato_de_espa_a_aspir_6B79 CAMPEONATO DE ESPA?A ASPIRANTE: POLI DIAZ CAMPEON: JOSE A. HERNANDO
+D 0x6BCC 0x6C1D texto_campeonato_de_europa_aspir_6BCC CAMPEONATO DE EUROPA ASPIRANTE: POLI DIAZ CAMPEON: LUCAS DE LORENZI
+D 0x6C1D 0x6C69 texto_campeonato_de_europa_aspir_6C1D CAMPEONATO DE EUROPA ASPIRANTE: BO JACOBSEN CAMPEON: POLI DIAZ
+D 0x6C69 0x6CB8 texto_campeonato_de_europa_aspir_6C69 CAMPEONATO DE EUROPA ASPIRANTE: ESTEFANO CASSI CAMPEON: POLI DIAZ
+D 0x6CB8 0x6D01 texto_campeonato_del_mundo_aspir_6CB8 CAMPEONATO DEL MUNDO ASPIRANTE: POLI DIAZ CAMPEON: WHITAKER
+D 0x6D01 0x6D11 fichas_de_boxeador El texto de cada uno
+D 0x6D11 0x6D70 texto_jose_a_hernando_espa_ol_n_6D11 JOSE A. HERNANDO ESPA?OL N. COMBATES: 15 GANADOS: 14 PERDIDOS: 0 NULOS: 1
+D 0x6D70 0x6DD1 texto_luccas_de_lorenzi_italiano_6D70 LUCCAS DE LORENZI ITALIANO N. COMBATES: 29 GANADOS: 28 PERDIDOS: 1 NULOS: 0
+D 0x6DD1 0x6E29 texto_bo_jaconsen_danes_n_combat_6DD1 BO JACONSEN DANES N. COMBATES: 32 GANADOS: 31 PERDIDOS: 1 NULOS: 0
+D 0x6E29 0x6E87 texto_stephano_cassi_italiano_n_6E29 STEPHANO CASSI ITALIANO N. COMBATES: 29 GANADOS: 29 PERDIDOS: 0 NULOS: 0
+D 0x6E87 0x6EE0 texto_whitaker_americano_n_comba_6E87 WHITAKER AMERICANO N. COMBATES: 34 GANADOS: 34 PERDIDOS: 0 NULOS: 0
+D 0x6EE0 0x6F38 texto_poli_diaz_espa_ol_n_combat_6EE0 POLI DIAZ ESPA?OL N. COMBATES: 6 GANADOS: 6 PERDIDOS: 0 NULOS: 0
+D 0x6F38 0x6F3D combates_de_poli Cuantos lleva antes de cada uno
+D 0x6F3D 0x6F7B texto_arbitro_alberto_ochoa_espa_6F3D ARBITRO: ALBERTO OCHOA ESPA?OL CATEGORIA: NACIONAL
+D 0x6F7B 0x6F83 arbitros El texto de los cuatro
+D 0x6F83 0x6FC5 texto_arb_charles_castro_america_6F83 ARB: CHARLES CASTRO AMERICANO CATEGORIA: INTERNACIONAL
+D 0x6FC5 0x7006 texto_arb_konstandin_igor_france_6FC5 ARB: KONSTANDIN IGOR FRANCES CATEGORIA: INTERNACIONAL
+D 0x7006 0x7047 texto_arb_michael_kuskrich_alema_7006 ARB: MICHAEL KUSKRICH ALEMAN CATEGORIA: INTERNACIONAL
+D 0x7047 0x705D texto_siguiente_asalto_7047 SIGUIENTE ASALTO
+D 0x705D 0x70C9 golpes Nueve direcciones por cuatro distancias: postura, danio y donde
+D 0x70C9 0x7135 guardias Lo mismo, con la guardia puesta: postura, cuanto y que tapa
+D 0x7135 0x7140 figura_7135 la chica del cartel: 2 piezas, con su sitio y su dibujo
+D 0x7140 0x714B figura_7140 la chica del cartel: 2 piezas, con su sitio y su dibujo
+D 0x714B 0x7156 figura_714B la chica del cartel: 2 piezas, con su sitio y su dibujo
+D 0x7156 0x7161 figura_7156 la chica del cartel: 2 piezas, con su sitio y su dibujo
+D 0x7161 0x716C publico_figura_7161 uno del publico: 2 piezas, con su sitio y su dibujo
+D 0x716C 0x7177 publico_figura_716C 2 piezas: uno del publico
+D 0x7177 0x717E publico_figura_7177 1 piezas: uno del publico
+D 0x717E 0x7185 publico_figura_717E 1 piezas: uno del publico
+D 0x7185 0x718C publico_figura_7185 1 piezas: uno del publico
+D 0x718C 0x7197 publico_figura_718C 2 piezas: uno del publico
+D 0x7197 0x71A2 publico_figura_7197 2 piezas: uno del publico
+D 0x71A2 0x71A9 publico_figura_71A2 1 piezas: uno del publico
+D 0x71A9 0x71B0 publico_figura_71A9 1 piezas: uno del publico
+D 0x71B0 0x71B7 publico_figura_71B0 1 piezas: uno del publico
+D 0x71B7 0x71C2 publico_figura_71B7 2 piezas: uno del publico
+D 0x71C2 0x71CD publico_figura_71C2 2 piezas: uno del publico
+D 0x71CD 0x71D4 publico_figura_71CD 1 piezas: uno del publico
+D 0x71D4 0x71DB publico_figura_71D4 1 piezas: uno del publico
+D 0x71DB 0x71E2 publico_figura_71DB 1 piezas: uno del publico
+D 0x71E2 0x71E9 publico_figura_71E2 1 piezas: uno del publico
+D 0x71E9 0x71F0 publico_figura_71E9 1 piezas: uno del publico
+D 0x71F0 0x71F7 publico_figura_71F0 1 piezas: uno del publico
+D 0x71F7 0x7206 figura_71F7 Poli Diaz: 3 piezas, con su sitio y su dibujo
+D 0x7206 0x7215 figura_7206 Poli Diaz: 3 piezas, con su sitio y su dibujo
+D 0x7215 0x7224 figura_7215 Poli Diaz: 3 piezas, con su sitio y su dibujo
+D 0x7224 0x7233 figura_7224 Poli Diaz: 3 piezas, con su sitio y su dibujo
+D 0x7233 0x7242 figura_7233 Poli Diaz: 3 piezas, con su sitio y su dibujo
+D 0x7242 0x7251 figura_7242 Poli Diaz: 3 piezas, con su sitio y su dibujo
+D 0x7251 0x7260 figura_7251 Poli Diaz: 3 piezas, con su sitio y su dibujo
+D 0x7260 0x726F figura_7260 Poli Diaz: 3 piezas, con su sitio y su dibujo
+D 0x726F 0x727E suelto_figura_726F 3 piezas: no la usa nadie
+D 0x727E 0x728D suelto_figura_727E 3 piezas: no la usa nadie
+D 0x728D 0x729C figura_728D Poli Diaz: 3 piezas, con su sitio y su dibujo
+D 0x729C 0x72AB figura_729C Poli Diaz: 3 piezas, con su sitio y su dibujo
+D 0x72AB 0x72BA figura_72AB Poli Diaz: 3 piezas, con su sitio y su dibujo
+D 0x72BA 0x72C9 figura_72BA Poli Diaz: 3 piezas, con su sitio y su dibujo
+D 0x72C9 0x72D8 figura_72C9 Poli Diaz: 3 piezas, con su sitio y su dibujo
+D 0x72D8 0x72E7 figura_72D8 Poli Diaz: 3 piezas, con su sitio y su dibujo
+D 0x72E7 0x72F6 figura_72E7 Poli Diaz: 3 piezas, con su sitio y su dibujo
+D 0x72F6 0x7305 figura_72F6 Poli Diaz: 3 piezas, con su sitio y su dibujo
+D 0x7305 0x7314 figura_7305 Poli Diaz: 3 piezas, con su sitio y su dibujo
+D 0x7314 0x7323 figura_7314 Poli Diaz: 3 piezas, con su sitio y su dibujo
+D 0x7323 0x732E figura_7323 Poli Diaz: 2 piezas, con su sitio y su dibujo
+D 0x732E 0x7339 figura_732E Poli Diaz: 2 piezas, con su sitio y su dibujo
+D 0x7339 0x7344 figura_7339 Poli Diaz: 2 piezas, con su sitio y su dibujo
+D 0x7344 0x7353 figura_7344 Poli Diaz: 3 piezas, con su sitio y su dibujo
+D 0x7353 0x7362 figura_7353 Poli Diaz: 3 piezas, con su sitio y su dibujo
+D 0x7362 0x7371 figura_7362 Poli Diaz: 3 piezas, con su sitio y su dibujo
+D 0x7371 0x7380 figura_7371 Poli Diaz: 3 piezas, con su sitio y su dibujo
+D 0x7380 0x738F figura_7380 Poli Diaz: 3 piezas, con su sitio y su dibujo
+D 0x738F 0x739E figura_738F Poli Diaz: 3 piezas, con su sitio y su dibujo
+D 0x739E 0x73AD figura_739E Poli Diaz: 3 piezas, con su sitio y su dibujo
+D 0x73AD 0x73BC figura_73AD Poli Diaz: 3 piezas, con su sitio y su dibujo
+D 0x73BC 0x73CB suelto_figura_73BC 3 piezas: no la usa nadie
+D 0x73CB 0x73DA suelto_figura_73CB 3 piezas: no la usa nadie
+D 0x73DA 0x73E9 figura_73DA Poli Diaz: 3 piezas, con su sitio y su dibujo
+D 0x73E9 0x73F8 figura_73E9 Poli Diaz: 3 piezas, con su sitio y su dibujo
+D 0x73F8 0x7407 figura_73F8 Poli Diaz: 3 piezas, con su sitio y su dibujo
+D 0x7407 0x7416 figura_7407 Poli Diaz: 3 piezas, con su sitio y su dibujo
+D 0x7416 0x7425 figura_7416 Poli Diaz: 3 piezas, con su sitio y su dibujo
+D 0x7425 0x7434 figura_7425 Poli Diaz: 3 piezas, con su sitio y su dibujo
+D 0x7434 0x7443 figura_7434 Poli Diaz: 3 piezas, con su sitio y su dibujo
+D 0x7443 0x7452 figura_7443 Poli Diaz: 3 piezas, con su sitio y su dibujo
+D 0x7452 0x745D figura_7452 Poli Diaz: 2 piezas, con su sitio y su dibujo
+D 0x745D 0x746C figura_745D Hernando y el segundo jugador: 3 piezas, con su sitio y su dibujo
+D 0x746C 0x747B figura_746C Hernando y el segundo jugador: 3 piezas, con su sitio y su dibujo
+D 0x747B 0x748A figura_747B Hernando y el segundo jugador: 3 piezas, con su sitio y su dibujo
+D 0x748A 0x7499 figura_748A Hernando y el segundo jugador: 3 piezas, con su sitio y su dibujo
+D 0x7499 0x74A8 figura_7499 Hernando y el segundo jugador: 3 piezas, con su sitio y su dibujo
+D 0x74A8 0x74B7 figura_74A8 Hernando y el segundo jugador: 3 piezas, con su sitio y su dibujo
+D 0x74B7 0x74C6 figura_74B7 Hernando y el segundo jugador: 3 piezas, con su sitio y su dibujo
+D 0x74C6 0x74D5 figura_74C6 Hernando y el segundo jugador: 3 piezas, con su sitio y su dibujo
+D 0x74D5 0x74E4 suelto_figura_74D5 3 piezas: no la usa nadie
+D 0x74E4 0x74F3 suelto_figura_74E4 3 piezas: no la usa nadie
+D 0x74F3 0x7502 figura_74F3 Hernando y el segundo jugador: 3 piezas, con su sitio y su dibujo
+D 0x7502 0x7511 figura_7502 Hernando y el segundo jugador: 3 piezas, con su sitio y su dibujo
+D 0x7511 0x7520 figura_7511 Hernando y el segundo jugador: 3 piezas, con su sitio y su dibujo
+D 0x7520 0x752F figura_7520 Hernando y el segundo jugador: 3 piezas, con su sitio y su dibujo
+D 0x752F 0x753E figura_752F Hernando y el segundo jugador: 3 piezas, con su sitio y su dibujo
+D 0x753E 0x754D figura_753E Hernando y el segundo jugador: 3 piezas, con su sitio y su dibujo
+D 0x754D 0x755C figura_754D Hernando y el segundo jugador: 3 piezas, con su sitio y su dibujo
+D 0x755C 0x756B figura_755C Hernando y el segundo jugador: 3 piezas, con su sitio y su dibujo
+D 0x756B 0x757A figura_756B Hernando y el segundo jugador: 3 piezas, con su sitio y su dibujo
+D 0x757A 0x7589 figura_757A Hernando y el segundo jugador: 3 piezas, con su sitio y su dibujo
+D 0x7589 0x7594 figura_7589 Hernando y el segundo jugador: 2 piezas, con su sitio y su dibujo
+D 0x7594 0x759F figura_7594 Hernando y el segundo jugador: 2 piezas, con su sitio y su dibujo
+D 0x759F 0x75AA figura_759F Hernando y el segundo jugador: 2 piezas, con su sitio y su dibujo
+D 0x75AA 0x75B9 figura_75AA Hernando y el segundo jugador: 3 piezas, con su sitio y su dibujo
+D 0x75B9 0x75C8 figura_75B9 Hernando y el segundo jugador: 3 piezas, con su sitio y su dibujo
+D 0x75C8 0x75D7 figura_75C8 Hernando y el segundo jugador: 3 piezas, con su sitio y su dibujo
+D 0x75D7 0x75E6 figura_75D7 Hernando y el segundo jugador: 3 piezas, con su sitio y su dibujo
+D 0x75E6 0x75F5 figura_75E6 Hernando y el segundo jugador: 3 piezas, con su sitio y su dibujo
+D 0x75F5 0x7604 figura_75F5 Hernando y el segundo jugador: 3 piezas, con su sitio y su dibujo
+D 0x7604 0x7613 figura_7604 Hernando y el segundo jugador: 3 piezas, con su sitio y su dibujo
+D 0x7613 0x7622 figura_7613 Hernando y el segundo jugador: 3 piezas, con su sitio y su dibujo
+D 0x7622 0x7631 suelto_figura_7622 3 piezas: no la usa nadie
+D 0x7631 0x7640 suelto_figura_7631 3 piezas: no la usa nadie
+D 0x7640 0x764F figura_7640 Hernando y el segundo jugador: 3 piezas, con su sitio y su dibujo
+D 0x764F 0x765E figura_764F Hernando y el segundo jugador: 3 piezas, con su sitio y su dibujo
+D 0x765E 0x766D figura_765E Hernando y el segundo jugador: 3 piezas, con su sitio y su dibujo
+D 0x766D 0x767C figura_766D Hernando y el segundo jugador: 3 piezas, con su sitio y su dibujo
+D 0x767C 0x768B figura_767C Hernando y el segundo jugador: 3 piezas, con su sitio y su dibujo
+D 0x768B 0x769A figura_768B Hernando y el segundo jugador: 3 piezas, con su sitio y su dibujo
+D 0x769A 0x76A9 figura_769A Hernando y el segundo jugador: 3 piezas, con su sitio y su dibujo
+D 0x76A9 0x76B8 figura_76A9 Hernando y el segundo jugador: 3 piezas, con su sitio y su dibujo
+D 0x76B8 0x76C3 figura_76B8 Hernando y el segundo jugador: 2 piezas, con su sitio y su dibujo
+D 0x76C3 0x76CE figura_76C3 el arbitro: 2 piezas, con su sitio y su dibujo
+D 0x76CE 0x76D5 figura_76CE el arbitro: 1 piezas, con su sitio y su dibujo
+D 0x76D5 0x76E0 figura_76D5 el arbitro: 2 piezas, con su sitio y su dibujo
+D 0x76E0 0x76EB figura_76E0 el arbitro: 2 piezas, con su sitio y su dibujo
+D 0x76EB 0x76F2 figura_76EB el arbitro: 1 piezas, con su sitio y su dibujo
+D 0x76F2 0x76F9 figura_76F2 el arbitro: 1 piezas, con su sitio y su dibujo
+D 0x76F9 0x7701 figuras_del_arbitro Cuatro listas
+D 0x7701 0x770D posturas_7701 Las seis: el arbitro
+D 0x770D 0x7719 posturas_770D Las seis: el arbitro
+D 0x7719 0x7721 figuras_de_la_chica Cuatro listas, la misma
+D 0x7721 0x772B posturas_7721 Las cinco: la chica del cartel
+D 0x772B 0x7755 figuras_del_publico De que figura es cada postura, en cinco clases
+D 0x7755 0x7761 cerebros Los mandos de cada rival
+D 0x7761 0x7771 caras La imagen de cada uno
+D 0x804B 0x80F4 musica_1 La primera voz
+D 0x80F4 0x817F musica_2 La segunda
+D 0x817F 0x820C musica_3 La tercera
+D 0x820C 0x8216 sonido_campana La campana
+D 0x8216 0x8227 sonido_golpe El golpe que llega, y el tablero
+D 0x8227 0x822C sonido_nada Un final
+D 0x822C 0x8236 sonido_al_aire El golpe que no llega
+D 0x8236 0x8252 ordenes Las catorce de la partitura
+D 0x8607 0x8610 primera_nota_de_octava En que nota empieza cada una
+D 0x8610 0x8628 frecuencias Los periodos de una octava
+D 0x92DF 0x931E suelto_registros Mas restos: no lo ejecuta nadie
+D 0x9496 0x9497 hay_colores 0 si la imagen es de un solo color
+D 0x952A 0x952E suelto_952A Un hueco
+D 0x9978 0x99C0 letras_del_teclado La de cada tecla, fila a fila
+D 0x9AA3 0x9AAA suelto_9AA3 Restos
+D 0x9AF1 0x9AF3 cuenta_del_menu Cuando toca un paso de musica
+D 0x9CE8 0x9CEA que_teclas La lista que se mira
+D 0x9F43 0x9F44 color_encendido El de quien esta en el suelo
+D 0x9F44 0x9F45 color_apagado El otro
+D 0x9FCD 0x9FD5 registros_vdp Del 7 al 0
+D 0xA098 0xA0A4 teclas_de_la_clave H, RETURN y los cursores
+D 0xA2F1 0xA2F5 cursores El cursor y su hueco
+D 0xA2F5 0xA309 simbolos Los diez
+D 0xA309 0xA331 sitios_de_los_simbolos Y y X de cada uno
+D 0xA331 0xA337 pregunta La tarjeta, la fila y la columna
+D 0xA337 0xA33B clave Los cuatro simbolos buenos
+D 0xA33B 0xA33F respuesta Los cuatro marcados
+D 0xA33F 0xA39A textos_de_la_clave INTRODUZCA LA CLAVE DE ACCESO, FILA y COLUMNA
+D 0xA407 0xA55B dibujos_de_los_simbolos Diez, de 16 por 16. Despues se pisan con las variables
+D 0xA55B 0xA57D dibujo_del_cursor El recuadro
+D 0xA57D 0xA59F dibujo_del_hueco Para borrarlo
+D 0xA59F 0xA5A4 variables_de_la_clave Las teclas, el sitio y el cursor
+D 0xA5A4 0xB000 suelto_del_disco Restos del ordenador donde se hizo: nombres de ficheros y trozos de programa
+C 0x79BF un RET al que no llega nadie
+C 0x92DE un RET al que no llega nadie
+C 0x9AAA un RET: aqui hubo una rutina
+C 0x9F30 un RET: aqui hubo una rutina
+C 0x79C0 la direccion, por 12: cuatro distancias
+C 0x79C1 la direccion, por 4
+C 0x79C3 la direccion, por 8, y mas 4
+C 0x7D36 la postura, por 2: una palabra
+C 0x7E0B el reparto, por 2: una palabra
+C 0x8489 la orden, por 2: una palabra
+C 0x875D el ancho, por 8: en puntos
+C 0x875E el ancho, por 4
+C 0x875F el ancho, en puntos
+C 0x8DB7 la cara, por 2: una palabra
+C 0x94AC lo que se sale por arriba, por 4: cada linea son 4 bytes o mas
+C 0x94AD lo que se sale, por 4
+C 0x95B5 lo que se sale por arriba, por 4
+C 0x95B6 lo que se sale, por 4
+C 0x94F8 los puntos que no hay que correr, por 9: lo que ocupa cada paso
+C 0x94F9 por 4
+C 0x94FA por 8, y luego mas uno
+C 0x95FA los puntos que no hay que correr, por 9
+C 0x95FB por 4
+C 0x95FC por 8, y luego mas uno
+C 0x974B el ancho que sobra, por 2: cada LDI son dos bytes
+C 0xA017 la linea, por 8: en puntos
+C 0xA018 la linea, por 4
+C 0xA019 la linea, en puntos
+C 0x7A8C mientras se cuenta, cada dos numeros
+C 0x7A98 TRUCO: con D, A, G, O y N a la vez
+C 0x7A9D la energia, a punto de pasar de cero: se levanta ya
+C 0x7AA2 la energia quedo en negativo: sube de uno en uno
+C 0x7ABB al levantarse, 5 de energia; y con el truco
+C 0x7AC8 toda: 0x40
+C 0x7C49 Whitaker?
+C 0x7C50 sus golpes quitan siete mas
+C 0x7C30 si la guardia tapa todo lo que pega, nada
+C 0x7C37 la energia, menos el danio
+C 0x8FAC TRUCO: con Y, H y L a la vez, el rival es Whitaker
+C 0x90ED sin la clave acertada, se queda aqui para siempre
+C 0x797B ABAJO?
+C 0x7983 ARRIBA?
+C 0x7989 DERECHA?
+C 0x7990 IZQUIERDA?
+C 0x7998 DERECHA?
+C 0x79A0 IZQUIERDA?
+C 0x797F la fila de ABAJO, en la tabla
+C 0x7987 la fila de ARRIBA
+C 0x799C la fila de DERECHA
+C 0x79A4 la fila de IZQUIERDA
+C 0x79A9 sin direccion: pone o quita la guardia
+C 0x79C8 los golpes
+C 0x79D1 las guardias
+C 0x7A25 la izquierda, o la 0x0F, la otra
+C 0x9006 la fila 5
+C 0x900C la Y
+C 0x900F la fila 3
+C 0x9013 lee la fila
+C 0x9015 la H
+C 0x9018 la fila 4
+C 0x901E la L
+C 0x9021 la fila 2
+C 0x9027 la A
+C 0x902A la fila 3
+C 0x9030 la D
+C 0x9033 la G
+C 0x9036 la fila 4
+C 0x903C la O
+C 0x903F la N
+C 0x7E9B una direccion al azar
+C 0x7EA0 y el disparo

@@ -1,0 +1,38 @@
+0x0103  # la entrada del juego
+0x7E20  # los mandos del MSX, que pone 0x7771 en 0x77F3
+0x85FD  # orden 0x60 de la musica
+0x8561  # orden 0x61 de la musica
+0x85D9  # orden 0x62 de la musica
+0x85BF  # orden 0x63 de la musica
+0x85E2  # orden 0x64 de la musica
+0x8509  # orden 0x65 de la musica
+0x8497  # orden 0x66 de la musica
+0x8514  # orden 0x67 de la musica
+0x8526  # orden 0x68 de la musica
+0x8538  # orden 0x69 de la musica
+0x8584  # orden 0x6B de la musica
+0x8591  # orden 0x6C de la musica
+0x8544  # orden 0x6D de la musica
+0x77D8  # suelto: devuelve la pila y los registros
+0x79BF  # suelto
+0x7C8A  # suelto
+0x7E60  # los mandos del rival 1, de la tabla 0x7755
+0x7EA9  # los mandos del rival 2, de la tabla 0x7755
+0x7EF2  # los mandos del rival 3, de la tabla 0x7755
+0x7F3B  # los mandos del rival 5, de la tabla 0x7755
+0x7F84  # los mandos del rival 4, de la tabla 0x7755
+0x8306  # suelto
+0x8313  # la musica: RET o NOP
+0x905F  # suelto
+0x92BD  # suelto: la interrupcion
+0x92DE  # suelto?
+0x95A0  # el pintor del reves, que pone 0x8744 en 0x8766
+0x9709  # x
+0x975E  # los LDI seguidos, donde salta 0x975B
+0x97DE  # suelto
+0x9845  # suelto
+0x99F2  # suelto
+0x9A67  # suelto
+0x9AAB  # suelto
+0x9D0B  # los mandos del joystick
+0x9F9C  # suelto

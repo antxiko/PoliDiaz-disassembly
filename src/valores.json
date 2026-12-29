@@ -1,0 +1,198 @@
+{
+ "bios": {},
+ "clase": {
+  "a408": "quien",
+  "a418": "quien",
+  "a40a": "rival"
+ },
+ "campo": {
+  "2": "marcas"
+ },
+ "enum": {
+  "quien": {
+   "0": "el primero",
+   "1": "el segundo"
+  },
+  "rival": {
+   "0": "el sparring",
+   "1": "Hernando",
+   "2": "De Lorenzi",
+   "3": "Jacobsen",
+   "4": "Cassi",
+   "5": "Whitaker",
+   "6": "ya no quedan"
+  }
+ },
+ "bits": {
+  "marcas": {
+   "7": "levantandose",
+   "6": "tumbado",
+   "5": "en el suelo",
+   "4": "disparo pulsado",
+   "3": "la otra mano",
+   "2": "en guardia"
+  },
+  "tipo": {},
+  "estado": {}
+ },
+ "param": {
+  "93c2": {
+   "DE": "la imagen",
+   "B": "linea",
+   "C": "columna"
+  },
+  "944a": {
+   "DE": "los colores",
+   "HL": "direccion de la VRAM",
+   "B": "columnas",
+   "C": "lineas"
+  },
+  "8df5": {
+   "DE": "el texto"
+  },
+  "a016": {
+   "B": "linea",
+   "C": "columna"
+  },
+  "92d6": {
+   "A": "registro del PSG",
+   "C": "valor"
+  },
+  "8298": {
+   "HL": "la partitura",
+   "A": "en que canal"
+  },
+  "825b": {
+   "HL": "la primera voz",
+   "DE": "la segunda",
+   "BC": "la tercera"
+  },
+  "8287": {
+   "HL": "el sonido"
+  },
+  "7c7b": {
+   "A": "la postura"
+  },
+  "9f45": {
+   "A": "de quien"
+  },
+  "931e": {
+   "A": "la cifra",
+   "DE": "direccion de la VRAM"
+  },
+  "8867": {
+   "HL": "el numero",
+   "DE": "direccion de la VRAM"
+  },
+  "8884": {
+   "HL": "el numero"
+  },
+  "9813": {
+   "B": "la energia"
+  },
+  "97b7": {
+   "B": "la energia"
+  },
+  "9a01": {
+   "A": "la letra"
+  },
+  "8dc5": {
+   "A": "de quien",
+   "E": "en guardia o no"
+  },
+  "8db7": {
+   "A": "de quien es la cara",
+   "B": "linea",
+   "C": "columna"
+  },
+  "8de6": {
+   "A": "cuantas vueltas"
+  },
+  "9f8d": {
+   "HL": "direccion de la VRAM"
+  },
+  "9f67": {
+   "A": "de que figura",
+   "B": "el color",
+   "C": "donde ha pegado"
+  },
+  "9286": {
+   "A": "color del Spectrum"
+  },
+  "9160": {
+   "HL": "los pasos",
+   "B": "cuantos"
+  },
+  "8e61": {
+   "A": "quien es"
+  },
+  "9ea5": {
+   "HL": "la imagen",
+   "DE": "donde"
+  },
+  "9ecd": {
+   "HL": "la imagen",
+   "DE": "donde"
+  },
+  "9e51": {
+   "HL": "la pieza",
+   "DE": "donde"
+  },
+  "9e75": {
+   "HL": "la pieza",
+   "DE": "donde"
+  },
+  "a39a": {
+   "DE": "el numero",
+   "A": "entre cuanto"
+  },
+  "a277": {
+   "HL": "el dibujo"
+  },
+  "98e9": {
+   "HL": "direccion de la VRAM",
+   "DE": "la linea del cuadro"
+  },
+  "9a3f": {
+   "HL": "el dibujo"
+  },
+  "8702": {
+   "HL": "la figura",
+   "D": "linea de los pies",
+   "E": "columna de los pies"
+  },
+  "872e": {
+   "HL": "la figura",
+   "D": "linea de los pies",
+   "E": "columna de los pies"
+  },
+  "8b11": {
+   "A": "a quien aplauden",
+   "C": "la postura"
+  },
+  "9fdf": {
+   "B": "el color"
+  }
+ },
+ "deja": {
+  "7ba9": {
+   "A": "la distancia, de 0 a 3"
+  },
+  "9cea": {
+   "E": "las teclas"
+  },
+  "9d3c": {
+   "A": "un numero al azar"
+  },
+  "9286": {
+   "A": "color del MSX"
+  },
+  "a39a": {
+   "C": "el resto"
+  },
+  "91d2": {
+   "A": "quien gana"
+  },
+  "83b7": {}
+ }
+}

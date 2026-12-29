@@ -1,0 +1,90 @@
+0038 la interrupcion del Z80
+0300 la pila, guardada
+0302 la pila de la vuelta principal
+0304 donde se escribe en la VRAM
+0306 el color de lo que se escribe
+0307 donde estan las letras
+0308 donde estan las letras, byte alto
+0309 donde se apunta el asalto en la tabla de puntos
+030b cuanto lleva el arbitro: 0xFA, 0xFB... nadie en el suelo
+030c lo que dura un asalto
+030e la lista de recuadros por borrar
+0310 donde se guarda el fondo
+0312 un 2 que no mira nadie
+0313 minutos que quedan
+0314 segundos que quedan
+0315 imagenes de este segundo
+0316 0x7E si se ha acertado la clave
+5dfb donde se apunta la tecla
+5dfd la letra de la tecla
+617f el nombre del primero
+618a el nombre del segundo
+6192 los puntos de cada asalto
+61c6 X del primero
+61c7 Y del primero
+61c8 marcas del primero
+61cd energia del primero
+61d3 las figuras del primero
+61d5 postura del primero
+61d6 X del segundo
+61d7 Y del segundo
+61d8 marcas del segundo
+61dd energia del segundo
+61e5 postura del segundo
+61e6 X del arbitro
+61e7 Y del arbitro
+61e8 marcas del arbitro
+61ec que brazo mueve el arbitro
+61f3 las figuras del tercero
+61f5 postura del arbitro
+61f6 cuantas veces lo ha tenido a tiro el rival
+61f7 cuanto le queda de apartarse al rival
+6205 los veinte del publico
+6207 la postura del primero del publico
+90d1 cuantos asaltos son
+9af1 cuenta entre pasos de la musica del menu
+9ce8 las teclas que se miran
+a331 que tarjeta es: siempre la 2
+a333 la fila
+a335 la columna
+a337 la clave
+a33b lo que se ha contestado
+a36d la letra de la fila, en el texto
+a37b la cifra de la columna, en el texto
+a3ff cuantos recuadros hay por borrar
+a400 las medidas del recuadro
+a402 1 si juegan dos
+a403 de que jugador es el menu
+a404 que asalto es
+a405 imagenes hasta el numero siguiente
+a406 X de en medio de los dos
+a407 Y de en medio de los dos
+a408 de quien es el turno: 0 el primero, 1 el segundo
+a409 hasta donde ha bajado el tablero
+a40a que rival toca
+a40b los mandos que habia
+a40d cuenta para mover el brazo
+a40e golpes del primero en el asalto
+a40f caidas del primero en el asalto
+a410 caidas del segundo en el asalto
+a411 golpes del segundo en el asalto
+a414 1 si el joystick ya lo lleva el otro
+a418 quien ha ganado
+a419 cual de las cuatro del suelo toca
+a41a si las cifras van sin color
+a41b el ruido del golpe
+a41d en que canal
+a430 que se ve de cada uno
+a43d el primer canal
+a455 el segundo canal
+a46d el tercer canal
+a485 el periodo del ruido, y si ha cambiado
+a486 el mezclador del chip
+a487 que canal se toca
+a488 la pila del primer canal
+a48e la pila del segundo canal
+a494 la pila del tercer canal
+a59f las teclas pulsadas
+a5a0 donde se escribe la letra
+a5a2 donde esta el cursor
+a5a3 cuantos simbolos van
